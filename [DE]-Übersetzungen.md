@@ -1,0 +1,6 @@
+Um gui-qt sowohl international als auch für Schüler verständlich zu halten, ist es möglich die Sprache zu ändern. Beim Start der Anwendung wird nach der Standard-Sprache des Systems gesucht, und gegebenenfalls auf Deutsch gewechselt. Die System-Sprache kann beim Raspberry Pi in _raspi-config_ geändert werden.
+
+## Übersetzungen schreiben
+Die Übersetzungen werden von Qt entsprechend eingesetzt. Notwendig sind dafür zwei Dateien, die beide im "langs"-Ordner des Projekt-Verzeichnisses liegen. Die eine ist `german.ts`. Sie enthält die extrahierten Standard-Werte aus dem Quelltext, also das englische Original und die dazugehörige Übersetzung. Man kann sie mit Qt Linguist öffnen, einem Programm das die Übersetzungen verwaltet und [hier](https://github.com/lelegard/qtlinguist-installers/releases) heruntergeladen werden kann. Um die Original-Texte bei etwaigen Änderungen aus dem Quelltext zu extrahieren kann man `lupdate gui-qt.pro`ausführen.
+
+Doch das Programm bezieht die Übersetzungen nicht direkt aus der .ts-Datei, sondern aus einer optimierten .qm-Datei. Diese kann aus Qt Linguist mit dem Menüpunkt "File -> Release As..." exportiert werden, oder mit dem Command `lrelease gui-qt.pro`. Wenn gui-qt dann das nächste mal gebaut wird, sind die neuen Übersetzungen aktiv.
